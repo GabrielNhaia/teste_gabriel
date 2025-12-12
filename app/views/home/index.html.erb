@@ -1,0 +1,32 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>Meus Contatos</h1>
+    <div class="dashboard-actions">
+      <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="Buscar por nome ou CPF..." 
+        class="form-control search-input"
+        data-controller="ui--search"
+        data-action="input->ui--search#perform"
+      >
+      <a href="<%= new_contact_path %>" class="btn btn-primary" data-turbo-frame="contact-modal">
+        + Novo Contato
+      </a>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="contacts-list" id="contactsList" data-controller="contacts--list">
+        <div class="loading">Carregando contatos...</div>
+      </div>
+    </div>
+    
+    <div class="col-md-6">
+      <div id="map" style="height: 600px; border-radius: 8px;" data-controller="map--map"></div>
+    </div>
+  </div>
+</div>
+
+<turbo-frame id="contact-modal"></turbo-frame>

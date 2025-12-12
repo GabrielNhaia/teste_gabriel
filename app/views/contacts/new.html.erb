@@ -1,0 +1,84 @@
+<turbo-frame id="contact-modal">
+  <div class="modal-overlay" data-controller="ui--modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Novo Contato</h2>
+        <button type="button" class="close" data-action="click->ui--modal#close">&times;</button>
+      </div>
+      
+      <div class="modal-body">
+        <form id="contactForm" data-controller="forms--contact" data-action="submit->forms--contact#submit">
+          <div class="form-group">
+            <label>Nome *</label>
+            <input type="text" name="name" class="form-control" required>
+          </div>
+
+          <div class="form-group">
+            <label>CPF *</label>
+            <input type="text" name="cpf" class="form-control" data-forms--contact-target="cpf" required>
+          </div>
+
+          <div class="form-group">
+            <label>Telefone *</label>
+            <input type="text" name="phone" class="form-control" data-forms--contact-target="phone" required>
+          </div>
+
+          <div class="form-group">
+            <label>CEP *</label>
+            <div class="input-group">
+              <input type="text" name="cep" class="form-control" data-forms--contact-target="cep" required>
+              <button type="button" class="btn btn-secondary" data-action="click->forms--contact#searchCep">
+                Buscar
+              </button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-8">
+              <div class="form-group">
+                <label>Rua *</label>
+                <input type="text" name="street" class="form-control" data-forms--contact-target="street" required>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Número</label>
+                <input type="text" name="number" class="form-control">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Complemento</label>
+            <input type="text" name="complement" class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label>Bairro *</label>
+            <input type="text" name="neighborhood" class="form-control" data-forms--contact-target="neighborhood" required>
+          </div>
+
+          <div class="row">
+            <div class="col-md-8">
+              <div class="form-group">
+                <label>Cidade *</label>
+                <input type="text" name="city" class="form-control" data-forms--contact-target="city" required>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Estado *</label>
+                <input type="text" name="state" class="form-control" data-forms--contact-target="state" maxlength="2" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" data-action="click->ui--modal#close">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</turbo-frame>

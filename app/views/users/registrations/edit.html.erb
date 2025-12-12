@@ -1,0 +1,61 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Minha Conta</h2>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }, data: { turbo: false }) do |f| %>
+      <%= render "users/shared/error_messages", resource: resource %>
+
+      <div class="form-group">
+        <%= f.label :email, "E-mail" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control" %>
+      </div>
+
+      <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+        <div class="alert alert-info">Aguardando confirmação para: <%= resource.unconfirmed_email %></div>
+      <% end %>
+
+      <div class="form-group">
+        <%= f.label :password, "Nova Senha" %>
+        <%= f.password_field :password, autocomplete: "new-password", class: "form-control", placeholder: "Deixe em branco para não alterar" %>
+        <% if @minimum_password_length %>
+          <small style="color: #666; font-size: 0.85rem;">Mínimo de <%= @minimum_password_length %> caracteres</small>
+        <% end %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :password_confirmation, "Confirmar Nova Senha" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :current_password, "Senha Atual" %>
+        <%= f.password_field :current_password, autocomplete: "current-password", class: "form-control", placeholder: "Necessária para confirmar alterações" %>
+        <small style="color: #666; font-size: 0.85rem;">Precisamos da sua senha atual para confirmar as alterações</small>
+      </div>
+
+      <div class="form-actions">
+        <%= f.submit "Atualizar Conta", class: "btn btn-primary btn-block" %>
+      </div>
+    <% end %>
+
+    <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e5e5e5;">
+      <h3 style="color: #d32f2f; margin-bottom: 1rem; font-size: 1.1rem;">Zona de Perigo</h3>
+      <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">
+        Ao deletar sua conta, todos os seus contatos serão permanentemente removidos. Esta ação não pode ser desfeita.
+      </p>
+      <%= button_to "Deletar Minha Conta", 
+          registration_path(resource_name), 
+          method: :delete, 
+          class: "btn btn-danger btn-block",
+          data: { 
+            controller: "ui--delete-account",
+            action: "click->ui--delete-account#confirm",
+            turbo: false
+          } %>
+    </div>
+
+    <div style="margin-top: 1.5rem; text-align: center;">
+      <%= link_to "← Voltar", :back, style: "color: #666; text-decoration: none;" %>
+    </div>
+  </div>
+</div>

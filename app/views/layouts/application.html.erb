@@ -20,9 +20,38 @@
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    <script src="https://maps.googleapis.com/maps/api/js?key=<%=ENV['GOOGLE_MAPS_API_KEY']%>&libraries=places"></script>
   </head>
 
   <body>
-    <%= yield %>
+    <% if user_signed_in? %>
+      <nav class="navbar">
+        <div class="container">
+          <a href="<%= root_path %>" class="navbar-brand">Sistema de Contatos</a>
+          <div class="navbar-menu">
+            <span class="navbar-user"><%= current_user.email %></span>
+            <a href="<%= edit_user_registration_path %>" class="btn btn-link">Minha Conta</a>
+            <%= button_to "Sair", destroy_user_session_path, method: :delete, class: "btn btn-link" %>
+          </div>
+        </div>
+      </nav>
+    <% end %>
+
+    <div class="container">
+      <% if notice %>
+        <div data-controller="ui--alerts" 
+             data-ui--alerts-type-value="success" 
+             data-ui--alerts-message-value="<%= notice %>"
+             style="display: none;"></div>
+      <% end %>
+      <% if alert %>
+        <div data-controller="ui--alerts" 
+             data-ui--alerts-type-value="error" 
+             data-ui--alerts-message-value="<%= alert %>"
+             style="display: none;"></div>
+      <% end %>
+      
+      <%= yield %>
+    </div>
   </body>
 </html>
