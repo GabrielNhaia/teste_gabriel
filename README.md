@@ -200,6 +200,7 @@ O sistema possui testes unitários para os principais serviços:
 Para rodar os testes:
 ```bash
 bundle exec rspec
+```
 
 ## 👨‍💻 Desenvolvedor
 
