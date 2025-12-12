@@ -13,7 +13,7 @@ RSpec.describe GeocodingService, type: :service do
       end
 
       before do
-        allow(Geocoder).to receive(:search).with(address).and_return([mock_result])
+        allow(Geocoder).to receive(:search).with(address).and_return([ mock_result ])
       end
 
       it 'retorna as coordenadas e endereço formatado' do
@@ -91,7 +91,7 @@ RSpec.describe GeocodingService, type: :service do
       end
 
       before do
-        allow(Geocoder).to receive(:search).with([latitude, longitude]).and_return([mock_result])
+        allow(Geocoder).to receive(:search).with([ latitude, longitude ]).and_return([ mock_result ])
       end
 
       it 'retorna o endereço e seus componentes' do
@@ -108,7 +108,7 @@ RSpec.describe GeocodingService, type: :service do
 
       it 'chama o Geocoder.search com as coordenadas corretas' do
         described_class.reverse_geocode(latitude, longitude)
-        expect(Geocoder).to have_received(:search).with([latitude, longitude])
+        expect(Geocoder).to have_received(:search).with([ latitude, longitude ])
       end
     end
 
@@ -138,7 +138,7 @@ RSpec.describe GeocodingService, type: :service do
       let(:longitude) { 0.0 }
 
       before do
-        allow(Geocoder).to receive(:search).with([latitude, longitude]).and_return([])
+        allow(Geocoder).to receive(:search).with([ latitude, longitude ]).and_return([])
       end
 
       it 'retorna erro de endereço não encontrado' do

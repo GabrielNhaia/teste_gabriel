@@ -18,15 +18,15 @@ class Contact < ApplicationRecord
   scope :search, ->(term) {
     if term.present?
       # Remove caracteres especiais do termo de busca para comparar CPF
-      sanitized_term = term.gsub(/[^0-9a-zA-Z\s]/, '')
-      where("name LIKE ? OR REPLACE(REPLACE(REPLACE(cpf, '.', ''), '-', ''), ' ', '') LIKE ?", 
-            "%#{term}%", 
+      sanitized_term = term.gsub(/[^0-9a-zA-Z\s]/, "")
+      where("name LIKE ? OR REPLACE(REPLACE(REPLACE(cpf, '.', ''), '-', ''), ' ', '') LIKE ?",
+            "%#{term}%",
             "%#{sanitized_term}%")
     end
   }
 
   def full_address
-    [street, number, neighborhood, city, state, "Brasil"].compact.join(", ")
+    [ street, number, neighborhood, city, state, "Brasil" ].compact.join(", ")
   end
 
   private

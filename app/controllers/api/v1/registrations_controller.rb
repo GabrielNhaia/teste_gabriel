@@ -1,6 +1,6 @@
 class Api::V1::RegistrationsController < Devise::RegistrationsController
     skip_before_action :verify_authenticity_token
-    before_action :authenticate_user!, only: [:destroy]
+    before_action :authenticate_user!, only: [ :destroy ]
     respond_to :json
 
     def create
@@ -8,7 +8,7 @@ class Api::V1::RegistrationsController < Devise::RegistrationsController
 
         if resource.save
             render json: {
-            message: 'Cadastro realizado com sucesso',
+            message: "Cadastro realizado com sucesso",
             user: {
                 id: resource.id,
                 email: resource.email
@@ -23,7 +23,7 @@ class Api::V1::RegistrationsController < Devise::RegistrationsController
 
     def destroy
         current_user.destroy
-        render json: { message: 'Conta excluída com sucesso' }, status: :ok
+        render json: { message: "Conta excluída com sucesso" }, status: :ok
     end
 
     private

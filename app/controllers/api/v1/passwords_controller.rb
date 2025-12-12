@@ -6,9 +6,9 @@ class Api::V1::PasswordsController < Devise::PasswordsController
 
         if user
             user.send_reset_password_instructions
-            render json: { message: 'Instruções de recuperação de senha enviadas para o e-mail' }, status: :ok
+            render json: { message: "Instruções de recuperação de senha enviadas para o e-mail" }, status: :ok
         else
-            render json: { errors: ['Email não encontrado'] }, status: :unprocessable_entity
+            render json: { errors: [ "Email não encontrado" ] }, status: :unprocessable_entity
         end
     end
 
@@ -20,7 +20,7 @@ class Api::V1::PasswordsController < Devise::PasswordsController
         })
 
         if user.errors.empty?
-            render json: { message: 'Senha alterada com sucesso' }, status: :ok
+            render json: { message: "Senha alterada com sucesso" }, status: :ok
         else
             render json: { errors: user.errors.full_messages }, status: :unprocessable_entity
         end

@@ -1,5 +1,5 @@
 class Users::SessionsController < Devise::SessionsController
-  skip_before_action :verify_authenticity_token, only: [:create], if: :turbo_stream_request?
+  skip_before_action :verify_authenticity_token, only: [ :create ], if: :turbo_stream_request?
 
   # GET /users/sign_in
   def new

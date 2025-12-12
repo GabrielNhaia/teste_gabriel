@@ -1,5 +1,5 @@
 class Api::V1::ContactsController < Api::V1::BaseController
-    before_action :set_contact, only: [:show, :update, :destroy]
+    before_action :set_contact, only: [ :show, :update, :destroy ]
 
     def index
         @contacts = current_user.contacts

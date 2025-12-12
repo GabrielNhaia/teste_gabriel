@@ -61,7 +61,7 @@ contatos = [
 contatos.each do |contato_data|
   contato = Contact.find_or_initialize_by(cpf: contato_data[:cpf])
   contato.assign_attributes(contato_data.merge(user: user))
-  
+
   if contato.save
     puts "✓ Contato criado: #{contato.name} - Lat: #{contato.latitude}, Lng: #{contato.longitude}"
   else

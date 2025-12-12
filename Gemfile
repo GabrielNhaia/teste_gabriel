@@ -53,7 +53,7 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
-  
+
   # RSpec para testes
   gem "rspec-rails", "~> 6.1"
   gem "factory_bot_rails", "~> 6.4"
@@ -69,7 +69,7 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
-  
+
   # Mocks e stubs para testes
   gem "webmock", "~> 3.19"
   gem "shoulda-matchers", "~> 6.0"
