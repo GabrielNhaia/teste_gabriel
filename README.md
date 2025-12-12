@@ -1,6 +1,6 @@
 # Sistema de Gestão de Contatos
 
-Desenvolvido por **Gabriel Nhaia** como teste técnico.
+Desenvolvido por **Gabriel Nhaia**.
 
 ## 📋 Sobre o Projeto
 
@@ -205,4 +205,4 @@ bundle exec rspec
 ## 👨‍💻 Desenvolvedor
 
 **Gabriel Nhaia**
-- Projeto desenvolvido como teste técnico
+- Projeto desenvolvido como teste
