@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import Swal from "sweetalert2"
 
 export default class extends Controller {
   map = null
@@ -115,7 +116,12 @@ export default class extends Controller {
 
   showContactOnMap(contact) {
     if (!contact.latitude || !contact.longitude) {
-      alert('Este contato não possui coordenadas geográficas')
+      Swal.fire({
+        icon: 'warning',
+        title: 'Coordenadas não encontradas',
+        text: 'Este contato não possui coordenadas geográficas',
+        confirmButtonText: 'Entendi'
+      })
       return
     }
 
@@ -125,7 +131,7 @@ export default class extends Controller {
     }
 
     this.map.setCenter(position)
-    this.map.setZoom(16)
+    this.map.setZoom(15)
 
     const marker = this.markers.find(m => {
       const markerPos = m.getPosition()
