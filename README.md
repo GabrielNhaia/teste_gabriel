@@ -27,7 +27,7 @@ Sistema completo de gestão de contatos com endereços, desenvolvido em Ruby on 
 - **cpf_cnpj** - Validação de CPF brasileiro
 - **ViaCEP API** - Busca automática de endereços por CEP
 
-## ✨ Funcionalidades
+## Funcionalidades
 
 ### Interface Web
 - ✅ Sistema de autenticação completo (login, cadastro, recuperação de senha)
