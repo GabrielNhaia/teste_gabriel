@@ -2,11 +2,11 @@
 
 Desenvolvido por **Gabriel Nhaia**.
 
-## 📋 Sobre o Projeto
+## Sobre o Projeto
 
 Sistema completo de gestão de contatos com endereços, desenvolvido em Ruby on Rails 8. O projeto oferece uma interface web moderna e uma API RESTful, com integração ao Google Maps para visualização geográfica dos contatos e integração com a API ViaCEP para busca automática de endereços.
 
-## 🚀 Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 ### Backend
 - **Ruby on Rails 8.0.3** - Framework principal
@@ -47,7 +47,7 @@ Sistema completo de gestão de contatos com endereços, desenvolvido em Ruby on 
 - ✅ Geocodificação de endereços
 - ✅ Documentação de rotas
 
-## 🏗️ Arquitetura
+## Arquitetura
 
 ### Estrutura de Controllers
 ```
@@ -82,12 +82,12 @@ app/javascript/controllers/
 - **User** - Usuário do sistema com Devise + JWT
 - **Contact** - Contato com endereço completo e geocodificação automática
 
-## 🔐 Segurança
+## Segurança
 - **Senhas Criptografadas**: Utilizando Devise com bcrypt.
 - **Autenticação JWT**: Tokens seguros para consumo da API.
 - **Proteção CSRF**: Implementada para evitar ataques em formulários.
 
-## 🔧 Configuração e Execução
+## Configuração e Execução
 
 ### Pré-requisitos
 - Ruby 3.2+
@@ -140,14 +140,14 @@ http://localhost:3000
 - **Email**: user@user.com
 - **Senha**: 123456
 
-## 📍 Dados de Exemplo
+## Dados de Exemplo
 
 O banco vem populado com 3 contatos geocodificados:
 - João Silva - Curitiba, PR
 - Gabriel Nhaia - Curitiba, PR
 - Pedro Oliveira - Curitiba, PR
 
-## 🌐 Rotas da API
+## Rotas da API
 
 ### Autenticação
 - `POST /api/v1/signup` - Criar conta
@@ -165,7 +165,7 @@ O banco vem populado com 3 contatos geocodificados:
 - `GET /api/v1/addresses/search_cep?cep=81020120` - Buscar por CEP
 - `POST /api/v1/addresses/geocode` - Geocodificar endereço
 
-## 🔐 Autenticação Dual
+## Autenticação Dual
 
 O sistema implementa dois tipos de autenticação:
 - **Web**: Sessões tradicionais do Devise para interface web
@@ -173,7 +173,7 @@ O sistema implementa dois tipos de autenticação:
 
 Configuração especial no Devise garante que JWT só seja aplicado em rotas `/api/v1/*`, mantendo as sessões web funcionando corretamente.
 
-## 📦 Estrutura de Dados
+## Estrutura de Dados
 
 ### Contact Model
 ```ruby
@@ -192,7 +192,7 @@ Configuração especial no Devise garante que JWT só seja aplicado em rotas `/a
 - user_id: integer (relacionamento)
 ```
 
-## 🧪 Testes
+## Testes
 O sistema possui testes unitários para os principais serviços:
 - **ViaCepService**: Testes de busca por CEP e endereço, incluindo casos de erro.
 - **GeocodingService**: Testes de geocodificação direta e reversa.
