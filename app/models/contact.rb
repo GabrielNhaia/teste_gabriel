@@ -12,8 +12,7 @@ class Contact < ApplicationRecord
 
   validate :cpf_valid
 
-  geocoded_by :full_address
-  after_validation :geocode_address, if: :should_geocode?
+  before_validation :geocode_address, if: :should_geocode?
 
   scope :search, ->(term) {
     if term.present?
@@ -47,13 +46,17 @@ class Contact < ApplicationRecord
   def geocode_address
     return unless should_geocode?
 
-    begin
-      geocode
-      Rails.logger.info "Geocodificado: #{full_address} -> (#{latitude}, #{longitude})"
-    rescue StandardError => e
-      Rails.logger.error "Erro ao geocodificar #{full_address}: #{e.message}"
-      self.latitude = nil
-      self.longitude = nil
+    result = GeocodingService.get_coordinates(full_address)
+
+    if result[:error].blank? && result[:latitude].present?
+      self.latitude = result[:latitude]
+      self.longitude = result[:longitude]
+      Rails.logger.info "[Contact##{id || 'new'}] ✓ Geocodificado: #{full_address} -> (#{latitude}, #{longitude})"
+    else
+      Rails.logger.warn "[Contact##{id || 'new'}] ✗ Não geocodificado: #{full_address} - #{result[:error]}"
+      # Não limpa coordenadas existentes se falhar (preserva dados anteriores)
     end
+  rescue StandardError => e
+    Rails.logger.error "[Contact##{id || 'new'}] Erro ao geocodificar: #{e.message}"
   end
 end
