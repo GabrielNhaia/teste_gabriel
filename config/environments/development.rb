@@ -1,8 +1,9 @@
 require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
-  config.hosts << "local-gabriel.dipweb.com.br"
+  default_host = "local-gabriel.dipweb.com.br"
 
+  config.hosts << default_host
   # Settings specified here will take precedence over those in config/application.rb.
 
   # Make code changes take effect immediately without server restart.
@@ -36,7 +37,7 @@ Rails.application.configure do
   # Configuração de e-mail para desenvolvimento
   config.action_mailer.raise_delivery_errors = true
   config.action_mailer.perform_caching = false
-  config.action_mailer.default_url_options = { host: "local-gabriel.dipweb.com.br", port: 3000 }
+  config.action_mailer.default_url_options = { host: default_host }
 
   # Configuração SMTP (Gmail)
   config.action_mailer.delivery_method = :smtp

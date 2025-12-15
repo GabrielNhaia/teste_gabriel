@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 class GeocodingService
   def self.get_coordinates(address)
     return { error: "Endereço inválido" } if address.blank?
@@ -15,7 +13,7 @@ class GeocodingService
   def self.reverse_geocode(latitude, longitude)
     return { error: "Coordenadas inválidas" } if latitude.blank? || longitude.blank?
 
-    results = Geocoder.search([latitude, longitude])
+    results = Geocoder.search([ latitude, longitude ])
 
     if results.any?
       format_reverse_result(results.first)
@@ -132,7 +130,7 @@ class GeocodingService
     end
 
     def build_variations_from_parts(clean, parts)
-      variations = [clean]
+      variations = [ clean ]
       variations << remove_numbers_from_address(clean)
       variations.concat(build_location_variations(parts))
       variations << "#{clean}, Brasil" unless clean.downcase.include?("brasil")
