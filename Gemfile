@@ -72,5 +72,5 @@ group :test do
 
   # Mocks e stubs para testes
   gem "webmock", "~> 3.19"
-  gem "shoulda-matchers", "~> 6.0"
+  gem "shoulda-matchers", "~> 7.0"
 end
